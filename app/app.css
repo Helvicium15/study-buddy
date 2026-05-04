@@ -1,0 +1,351 @@
+/* StudyBuddy — production styles, mobile-first, responsive. */
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Kalam:wght@300;400;700&display=swap');
+
+:root {
+  --ink: #1a1a1a;
+  --ink-60: #1a1a1a99;
+  --ink-30: #1a1a1a4d;
+  --ink-15: #1a1a1a26;
+  --ink-08: #1a1a1a14;
+  --paper: #fafaf5;
+  --paper-warm: #f5f1e8;
+  --paper-bg: #e8e4d6;
+  --accent: #ff6b35;
+  --accent-soft: #ffd4c2;
+  --hi: #fff59d;
+  --mint: #b8e6c1;
+  --blue: #9ec5e8;
+  --lavender: #d4c5e8;
+
+  --hand: 'Kalam', cursive;
+  --title: 'Caveat', cursive;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  height: 100%;
+  font-family: var(--hand);
+  color: var(--ink);
+  background: var(--paper);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ───── App shell — mobile fills viewport ───── */
+.sb-app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  overflow: hidden;
+  position: relative;
+  /* push content above iOS home indicator */
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* ───── Desktop: centered card ───── */
+@media (min-width: 600px) {
+  html, body {
+    overflow: auto;
+    height: auto;
+    min-height: 100%;
+  }
+
+  body {
+    background: var(--paper-bg);
+    background-image:
+      radial-gradient(circle at 20% 30%, #efebdd 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, #e0dccd 0%, transparent 50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  #root {
+    height: auto;
+    width: 390px;
+    flex: none;
+  }
+
+  .sb-app {
+    height: clamp(600px, calc(100vh - 48px), 820px);
+    border: 1.5px solid var(--ink);
+    border-radius: 20px 24px 20px 24px / 24px 20px 24px 20px;
+    box-shadow:
+      4px 6px 0 var(--ink-08),
+      8px 16px 40px rgba(26, 26, 26, 0.12);
+    flex: none;
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+}
+
+/* ───── Tab bar ───── */
+.sb-tabbar {
+  border-top: 1.5px solid var(--ink);
+  display: flex;
+  padding: 6px 4px;
+  /* safe area on notched phones (iOS) */
+  padding-bottom: max(8px, env(safe-area-inset-bottom, 8px));
+  background: var(--paper-warm);
+  flex-shrink: 0;
+  position: relative;
+}
+.sb-tabbar-indicator {
+  position: absolute;
+  top: 4px;
+  width: 36px;
+  height: 32px;
+  background: var(--ink);
+  border-radius: 4px 12px 4px 12px / 12px 4px 12px 4px;
+  transition: left 0.4s cubic-bezier(0.5, 1.4, 0.4, 1);
+  z-index: 0;
+}
+.sb-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 0;
+  color: var(--ink-60);
+  font-family: var(--hand);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s;
+  /* minimum touch target */
+  min-height: 44px;
+}
+.sb-tab.on { color: var(--paper); }
+.sb-tab-icon {
+  display: flex;
+  transition: transform 0.4s cubic-bezier(0.5, 1.4, 0.4, 1);
+}
+.sb-tab.on .sb-tab-icon { transform: translateY(-1px) scale(1.06); }
+.sb-tab-label { letter-spacing: 0.3px; }
+
+/* ───── Generic helpers ───── */
+.sb-card {
+  border: 1.5px solid var(--ink);
+  border-radius: 6px 14px 6px 14px / 14px 6px 14px 6px;
+  background: var(--paper);
+}
+.sb-card-warm {
+  border: 1.5px solid var(--ink);
+  border-radius: 6px 14px 6px 14px / 14px 6px 14px 6px;
+  background: var(--paper-warm);
+}
+.sb-caps {
+  font-family: var(--hand);
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  font-size: 10px;
+  opacity: 0.7;
+}
+.sb-title {
+  font-family: var(--title);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+.sb-btn {
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 14px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1.8px solid var(--ink);
+  padding: 10px 16px;
+  border-radius: 4px 14px 6px 12px / 12px 4px 14px 6px;
+  cursor: pointer;
+  box-shadow: 2px 3px 0 var(--ink);
+  transition: transform 0.12s, box-shadow 0.12s;
+  /* minimum touch target */
+  min-height: 44px;
+}
+.sb-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 4px 0 var(--ink); }
+.sb-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+.sb-btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: 2px 3px 0 var(--ink-30);
+}
+.sb-btn.accent {
+  background: var(--accent);
+  color: var(--paper);
+}
+.sb-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.sb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--hand);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 20px;
+  background: var(--paper);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.18s, color 0.18s, transform 0.12s;
+  /* minimum touch target */
+  min-height: 36px;
+}
+.sb-chip:active { transform: scale(0.95); }
+.sb-chip.on {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+/* ───── Page / screen ───── */
+.sb-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+.sb-page-anim-enter {
+  animation: sbPageEnter 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes sbPageEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.sb-modal-enter {
+  animation: sbModalEnter 0.35s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+@keyframes sbModalEnter {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+.sb-fade-up {
+  animation: sbFadeUp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes sbFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ───── Component animations ───── */
+.sb-timer-pulse {
+  animation: sbTimerPulse 4s ease-in-out infinite;
+}
+@keyframes sbTimerPulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.012); }
+}
+
+.sb-blink { animation: sbBlink 1s steps(2) infinite; }
+@keyframes sbBlink { 50% { opacity: 0.2; } }
+
+.sb-confetti-piece {
+  position: absolute;
+  top: 50%; left: 50%;
+  border: 1px solid #1a1a1a;
+  animation: sbConfetti 1.4s cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
+  transform-origin: center;
+  opacity: 0;
+}
+@keyframes sbConfetti {
+  0%   { transform: translate(-50%, -50%) rotate(0); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)); opacity: 0; }
+}
+
+.sb-dot {
+  display: inline-block;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor;
+  margin: 0 2px;
+  animation: sbDot 1.2s ease-in-out infinite;
+}
+.sb-dot:nth-child(2) { animation-delay: 0.15s; }
+.sb-dot:nth-child(3) { animation-delay: 0.3s; }
+@keyframes sbDot {
+  0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+  40%           { opacity: 1;    transform: translateY(-2px); }
+}
+
+.sb-tappable {
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.sb-tappable:active { transform: scale(0.98); }
+
+.sb-tick-grow {
+  animation: sbTickGrow 0.6s cubic-bezier(0.5, 1.6, 0.4, 1) both;
+}
+@keyframes sbTickGrow {
+  0%   { transform: scale(0); }
+  60%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.sb-flicker {
+  animation: sbFlicker 0.8s ease-in-out infinite alternate;
+  display: inline-block;
+}
+@keyframes sbFlicker {
+  from { transform: scale(1)    rotate(-2deg); }
+  to   { transform: scale(1.06) rotate(2deg); }
+}
+
+.sb-wobble { animation: sbWobble 0.6s ease-in-out; }
+@keyframes sbWobble {
+  0%, 100% { transform: rotate(0); }
+  25%      { transform: rotate(-2deg); }
+  75%      { transform: rotate(2deg); }
+}
+
+.sb-bar-grow {
+  animation: sbBarGrow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transform-origin: bottom;
+}
+@keyframes sbBarGrow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+.sb-heat-pop { animation: sbHeatPop 0.4s cubic-bezier(0.4, 1.4, 0.5, 1) both; }
+@keyframes sbHeatPop {
+  from { opacity: 0; transform: scale(0.6); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.sb-swipe-out { animation: sbSwipeOut 0.45s cubic-bezier(0.6, 0, 0.4, 1) forwards; }
+@keyframes sbSwipeOut {
+  to { transform: translateX(110%); opacity: 0; height: 0; padding-top: 0; padding-bottom: 0; margin: 0; }
+}
+
+/* ───── Scrollable areas ───── */
+.sb-scroll {
+  overflow: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.sb-scroll::-webkit-scrollbar { display: none; }

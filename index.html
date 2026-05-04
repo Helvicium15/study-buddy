@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"/>
+<title>StudyBuddy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json"/>
+<meta name="theme-color" content="#fafaf5"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="StudyBuddy"/>
+<link rel="apple-touch-icon" href="icons/icon.svg"/>
+
+<link rel="stylesheet" href="app/app.css"/>
+</head>
+<body>
+<div id="root"></div>
+
+<!-- React via CDN -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+  integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+  crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+  integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+  crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"
+  integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y"
+  crossorigin="anonymous"></script>
+
+<!-- App modules (order matters: state → ui → screens → main) -->
+<script type="text/babel" src="app/state.jsx"></script>
+<script type="text/babel" src="app/ui.jsx"></script>
+<script type="text/babel" src="app/screen-home.jsx"></script>
+<script type="text/babel" src="app/screen-plan.jsx"></script>
+<script type="text/babel" src="app/screen-session.jsx"></script>
+<script type="text/babel" src="app/screen-stats.jsx"></script>
+
+<!-- Root app -->
+<script type="text/babel">
+const TAB_ROUTE = { home:'home', plan:'plan', stats:'stats', profile:'profile' };
+const HIDE_TABS = new Set(['plan-create','session-ready','session-timer','session-done']);
+
+function StudyBuddyApp() {
+  const [state, actions] = useStudyBuddyState();
+
+  const [route, setRoute] = React.useState(() => {
+    try {
+      const r = JSON.parse(localStorage.getItem('sb_route') || 'null');
+      if (r && r.name === 'session-timer') return { name: 'home', params: {} };
+      return r || { name: 'home', params: {} };
+    } catch (_) { return { name: 'home', params: {} }; }
+  });
+
+  React.useEffect(() => {
+    try { localStorage.setItem('sb_route', JSON.stringify({ name: route.name, params: {} })); }
+    catch (_) {}
+  }, [route.name]);
+
+  const navigate = (name, params = {}) => setRoute({ name, params });
+  const activeTab = TAB_ROUTE[route.name] || 'home';
+  const hideTabs  = HIDE_TABS.has(route.name);
+  const p = { state, actions, navigate, params: route.params };
+
+  let screen;
+  switch (route.name) {
+    case 'home':          screen = <HomeScreen         {...p}/>; break;
+    case 'plan':          screen = <PlanScreen          {...p}/>; break;
+    case 'plan-create':   screen = <PlanCreateScreen    {...p}/>; break;
+    case 'session-ready': screen = <SessionReadyScreen  {...p}/>; break;
+    case 'session-timer': screen = <SessionTimerScreen  {...p}/>; break;
+    case 'session-done':  screen = <SessionDoneScreen   {...p}/>; break;
+    case 'stats':         screen = <StatsScreen         {...p}/>; break;
+    case 'profile':       screen = <ProfileScreen       {...p}/>; break;
+    default:              screen = <HomeScreen          {...p}/>;
+  }
+
+  return (
+    <div className="sb-app">
+      <div key={route.name} style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', minHeight: 0 }}>
+        {screen}
+      </div>
+      {!hideTabs && <SbTabBar active={activeTab} onSelect={(t) => navigate(t)}/>}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<StudyBuddyApp/>);
+</script>
+
+<!-- PWA service worker -->
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

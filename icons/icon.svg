@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background: warm paper -->
+  <rect width="512" height="512" rx="112" fill="#f4f1ea"/>
+  <!-- Subtle grid lines (paper aesthetic) -->
+  <line x1="0" y1="128" x2="512" y2="128" stroke="#2a2a2a" stroke-width="1" opacity="0.06"/>
+  <line x1="0" y1="256" x2="512" y2="256" stroke="#2a2a2a" stroke-width="1" opacity="0.06"/>
+  <line x1="0" y1="384" x2="512" y2="384" stroke="#2a2a2a" stroke-width="1" opacity="0.06"/>
+  <line x1="128" y1="0" x2="128" y2="512" stroke="#2a2a2a" stroke-width="1" opacity="0.06"/>
+  <line x1="256" y1="0" x2="256" y2="512" stroke="#2a2a2a" stroke-width="1" opacity="0.06"/>
+  <line x1="384" y1="0" x2="384" y2="512" stroke="#2a2a2a" stroke-width="1" opacity="0.06"/>
+  <!-- "SB" in Caveat-style bold hand-lettered look -->
+  <text
+    x="256" y="336"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="260"
+    font-weight="bold"
+    text-anchor="middle"
+    fill="#2a2a2a"
+  >SB</text>
+  <!-- Underline squiggle -->
+  <path d="M120 370 Q 180 358 256 370 T 392 370"
+    stroke="#2a2a2a" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.5"/>
+  <!-- Flame streak badge accent -->
+  <text x="390" y="148" font-size="80" text-anchor="middle">🔥</text>
+</svg>

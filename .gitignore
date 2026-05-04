@@ -1,0 +1,16 @@
+# Claude Code workspace
+.claude/
+CLAUDE.md
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+*.code-workspace
+
+# Logs & temp
+*.log
+*.tmp
